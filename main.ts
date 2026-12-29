@@ -12,4 +12,9 @@ const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(targetDir, { recursive: true });
 copyFileSync(join(sourceDir, "POSTS.json"), join(targetDir, "POSTS.json"));
 
-console.log("Four rinsurii quote links delivered for scoring.");
+// Report how many links went over, so a short list is visible in
+// the run log instead of silently scoring fewer posts.
+const delivered = JSON.parse(
+  (await import("node:fs")).readFileSync(join(targetDir, "POSTS.json"), "utf8"),
+) as { posts: string[] };
+console.log(`Delivered ${delivered.posts.length} rinsurii quote links for scoring.`);
